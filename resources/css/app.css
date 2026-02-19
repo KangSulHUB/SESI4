@@ -1,11 +1,86 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+@layer components {
+    .edu-shell {
+        @apply py-8;
+        background: radial-gradient(circle at top right, #dbeafe 0%, #f8fafc 35%, #f1f5f9 100%);
+    }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    .edu-wrap {
+        @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .edu-card {
+        @apply rounded-2xl border border-slate-200 bg-white/95 shadow-sm;
+    }
+
+    .edu-card-body {
+        @apply p-6;
+    }
+
+    .edu-actions {
+        @apply mb-5 flex flex-wrap items-center gap-3;
+    }
+
+    .edu-btn {
+        @apply inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold transition;
+    }
+
+    .edu-btn-primary {
+        @apply edu-btn bg-blue-600 text-white hover:bg-blue-700;
+    }
+
+    .edu-btn-secondary {
+        @apply edu-btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100;
+    }
+
+    .edu-btn-danger {
+        @apply edu-btn bg-rose-600 text-white hover:bg-rose-700;
+    }
+
+    .edu-alert {
+        @apply mb-4 rounded-lg border px-4 py-3 text-sm font-medium;
+    }
+
+    .edu-alert-error {
+        @apply edu-alert border-rose-200 bg-rose-50 text-rose-700;
+    }
+
+    .edu-alert-success {
+        @apply edu-alert border-emerald-200 bg-emerald-50 text-emerald-700;
+    }
+
+    .edu-table-wrap {
+        @apply overflow-x-auto rounded-xl border border-slate-200;
+    }
+
+    .edu-table {
+        @apply min-w-full text-left text-sm;
+    }
+
+    .edu-table thead {
+        @apply bg-slate-100 text-slate-700;
+    }
+
+    .edu-table th {
+        @apply px-4 py-3 font-semibold;
+    }
+
+    .edu-table td {
+        @apply border-t border-slate-100 px-4 py-3 align-middle text-slate-700;
+    }
+
+    .edu-form {
+        @apply grid gap-4;
+    }
+
+    .edu-label {
+        @apply mb-1 block text-sm font-semibold text-slate-700;
+    }
+
+    .edu-input {
+        @apply w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500;
+    }
 }

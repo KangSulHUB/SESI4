@@ -1,28 +1,47 @@
-<h1>Tambah Mata Kuliah</h1>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Tambah Mata Kuliah</h2>
+    </x-slot>
 
-@if ($errors->any())
-    <ul style="color: red;">
-        @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-@endif
+    <div class="edu-shell">
+        <div class="edu-wrap max-w-3xl">
+            <div class="edu-card">
+                <div class="edu-card-body">
+                    @if ($errors->any())
+                        <div class="edu-alert-error">
+                            <ul class="list-disc pl-5">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
-<form action="{{ route('matakuliah.store') }}" method="POST">
-    @csrf
-    <div>
-        <label>Kode MK:</label><br>
-        <input type="text" name="kode_mk" value="{{ old('kode_mk') }}" required>
+                    <form action="{{ route('matakuliah.store') }}" method="POST" class="edu-form">
+                        @csrf
+
+                        <div>
+                            <label class="edu-label" for="kode_mk">Kode MK</label>
+                            <input id="kode_mk" type="text" name="kode_mk" value="{{ old('kode_mk') }}" required class="edu-input">
+                        </div>
+
+                        <div>
+                            <label class="edu-label" for="nama_mk">Nama MK</label>
+                            <input id="nama_mk" type="text" name="nama_mk" value="{{ old('nama_mk') }}" required class="edu-input">
+                        </div>
+
+                        <div>
+                            <label class="edu-label" for="sks">SKS</label>
+                            <input id="sks" type="number" name="sks" value="{{ old('sks') }}" required class="edu-input">
+                        </div>
+
+                        <div class="edu-actions">
+                            <button type="submit" class="edu-btn-primary">Simpan</button>
+                            <a href="{{ route('matakuliah.index') }}" class="edu-btn-secondary">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-    <div>
-        <label>Nama MK:</label><br>
-        <input type="text" name="nama_mk" value="{{ old('nama_mk') }}" required>
-    </div>
-    <div>
-        <label>SKS:</label><br>
-        <input type="number" name="sks" value="{{ old('sks') }}" required>
-    </div>
-    <br>
-    <button type="submit">Simpan</button>
-    <a href="{{ route('matakuliah.index') }}">Batal</a>
-</form>
+</x-app-layout>

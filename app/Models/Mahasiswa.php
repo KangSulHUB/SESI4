@@ -11,10 +11,9 @@ class Mahasiswa extends Model
         'nama',
         'kelas',
         'matakuliah_id',
-    ];
-
-    public function matakuliah()
-    {
-        return $this->belongsTo(Matakuliah::class);
-    }
+        'user_id',
+   ];
+    public function matakuliah() {
+    return $this->belongsTo(Matakuliah::class);
+}
 }

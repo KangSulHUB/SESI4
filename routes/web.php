@@ -1,7 +1,33 @@
 <?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MatakuliahController;
-use Illuminate\Support\Facades\Route;
+use App\Models\Mahasiswa;
+use App\Models\Matakuliah;
 
-Route::resource('mahasiswa', MahasiswaController::class);
-Route::resource('matakuliah', MatakuliahController::class);
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/dashboard', function () {
+    return view('dashboard', [
+        'totalMahasiswa' => Mahasiswa::count(),
+        'totalMatakuliah' => Matakuliah::count(),
+    ]);
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
+
+Route::middleware(['auth'])->group(function () {
+    Route::resource('mahasiswa', MahasiswaController::class)
+        ->middlewareFor('destroy', 'ikmi.email');
+    Route::resource('matakuliah', MatakuliahController::class);
+});
